@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="product">
+        <h3 id="productName">Banana</h3>
+        <input type="number" id="qty" value="1">
+        <button onclick="order()">WhatsApp ilə sifariş et</button>
+    </div>
+
+    <script>
+        function order() {
+            const name = document.getElementById("productName").innerText;
+            const qty = document.getElementById("qty").value;
+
+            const number = "994558828434";
+            const text = `Salam, mən ${name} məhsulundan ${qty} ədəd sifariş etmək istəyirəm.`;
+
+            const link = `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+            window.open(link, "_blank");
+        }
+    </script>
+
+</body>
+
+</html>
